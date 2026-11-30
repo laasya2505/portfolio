@@ -6,10 +6,10 @@ import '../styles.css'
 
 const pages = [
   ['index', 'Home', './'],
-  ['experience', 'Experience', './experience.html'],
-  ['projects', 'Personal Projects', './projects.html'],
-  ['publications', 'Publications', './publications.html'],
-  ['contact', 'Contact', './contact.html'],
+  ['experience', 'Experience', './experience/'],
+  ['projects', 'Personal Projects', './projects/'],
+  ['publications', 'Publications', './publications/'],
+  ['contact', 'Contact', './contact/'],
 ]
 
 const [emailAddress, emailHref] = contacts[0]
@@ -30,6 +30,7 @@ function ContactIcon({ type }) {
 }
 
 function Layout({ page, children }) {
+  const root = page === 'index' ? './' : '../'
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light')
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -54,10 +55,10 @@ function Layout({ page, children }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="site-name" href="./">{name}</a>
+          <a className="site-name" href={root}>{name}</a>
           <nav aria-label="Main navigation">
             {pages.map(([id, label, href]) => (
-              <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>{label}</a>
+              <a key={id} href={root + href.slice(2)} aria-current={page === id ? 'page' : undefined}>{label}</a>
             ))}
             <button className="theme-toggle" type="button" onClick={toggleTheme}>
               {theme === 'dark' ? 'Light mode' : 'Dark mode'}
@@ -106,7 +107,7 @@ function Home() {
           <p className="lead">M.S. in Data Science student at the University of Maryland, College Park.</p>
           <div className="actions">
             <a className="button" href="#about">About me</a>
-            <a className="button button-secondary" href="./projects.html">View personal projects</a>
+            <a className="button button-secondary" href="./projects/">View personal projects</a>
           </div>
           <address className="hero-contacts" aria-label="Contact information">
             {contacts.map(([label, href, type]) => (
@@ -125,8 +126,8 @@ function Home() {
           <div>
             <p>I’m pursuing an M.S. in Data Science at the University of Maryland, College Park. Before starting my master’s, I worked as an AI Software Engineer at EkamApps, where I built systems that verify documents and help businesses find new opportunities. My research spans adapting vision-language models for chest X-ray classification and using market basket analysis to identify products customers buy together. Outside of engineering, I’ve led logistics for CBIT Model United Nations and mentored students through machine learning and Flask bootcamps.</p>
             <div className="actions">
-              <a className="text-link" href="./experience.html">Explore experience</a>
-              <a className="text-link" href="./publications.html">Read about my publications</a>
+              <a className="text-link" href="./experience/">Explore experience</a>
+              <a className="text-link" href="./publications/">Read about my publications</a>
             </div>
           </div>
         </div>
@@ -149,7 +150,7 @@ function Home() {
         <h2 id="experience">Experience</h2>
         <div>
           <p>As an AI Software Engineer at EkamApps, I worked directly with the CEO in a fast-moving startup, delivering AI systems that reduced document processing time by 80% and scaled business opportunity discovery across 614 council websites. Before that, I built backend services for video production as a Python Engineer Intern at VoopsAI.</p>
-          <a className="text-link" href="./experience.html">See work experience</a>
+          <a className="text-link" href="./experience/">See work experience</a>
         </div>
       </section>
 
@@ -172,7 +173,7 @@ function Home() {
           <h2 id="opportunities-title">Open to Opportunities</h2>
           <p>I’m open to opportunities in AI engineering, machine learning, and applied data science. If you’re hiring or interested in collaborating, I’d love to hear from you.</p>
         </div>
-        <a className="button" href="./contact.html"><ContactIcon type="email" /> Email me</a>
+        <a className="button" href="./contact/"><ContactIcon type="email" /> Email me</a>
       </section>
     </>
   )
@@ -252,7 +253,7 @@ function Projects() {
             <div className="project-links">
               {project.publication && (
                 <>
-                  <a className="text-link" href={`./publications.html#${project.publication}`}>View publication details</a>
+                  <a className="text-link" href={`../publications/#${project.publication}`}>View publication details</a>
                   <PaperLink publicationId={project.publication} />
                 </>
               )}
