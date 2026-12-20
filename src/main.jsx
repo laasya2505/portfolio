@@ -246,11 +246,11 @@ function Projects() {
       <div className="project-grid">
         {projects.map(project => (
           <article className="card project-card" key={project.title}>
-            {project.status && <p className="project-status">{project.status}</p>}
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
             {project.stack && <Tags items={project.stack} />}
             <div className="project-links">
+              {project.url && <a className="text-link" href={project.url} aria-label={`View ${project.title} project`}>View project</a>}
               {project.publication && (
                 <>
                   <a className="text-link" href={`../publications/#${project.publication}`}>View publication details</a>

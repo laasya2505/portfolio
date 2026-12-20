@@ -84,8 +84,9 @@ export const experience = [
 export const projects = [
   {
     title: 'Retail Stockout Prediction',
-    status: 'In progress',
-    summary: 'Building a model to predict same-day stockouts for store-product pairs and rank them by risk to help prioritize restocking.',
+    summary: 'Used morning sales and stockout history to predict which perishable groceries would sell out from noon to 6 PM. Gradient boosting ranked products by risk for each store and day. In evaluation, the highest-risk 19.18% of records accounted for 40.52% of stockouts.',
+    stack: ['Python', 'scikit-learn', 'Logistic Regression', 'Gradient Boosting'],
+    url: 'https://kalsin98.github.io/DATA602_Predicting_Perishable_Grocery_Stockouts/',
     repository: 'https://github.com/kalsin98/DATA602_Predicting_Perishable_Grocery_Stockouts',
   },
   {

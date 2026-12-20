@@ -268,7 +268,6 @@ dd { margin-top: 0.35rem; }
 }
 
 .project-grid { margin-block: 2rem 4rem; }
-.project-card:first-child { grid-column: 1 / -1; }
 .project-status {
   width: fit-content;
   margin-bottom: 0.75rem;
